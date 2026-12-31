@@ -1,0 +1,169 @@
+#quick-plumbing-loader {
+  position: fixed;
+  inset: 0;
+  background-color: #0f172a;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.plumbing-scene {
+  position: relative;
+  width: 90px;
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.faucet-svg {
+  width: 62px;
+  height: 52px;
+  z-index: 3;
+}
+
+.tap-handle {
+  transform-origin: 42px 15px;
+  animation: turnHandle 1.3s ease-in-out infinite;
+}
+
+.falling-drop {
+  position: absolute;
+  top: 38px;
+  left: 46px;
+  width: 8px;
+  height: 8px;
+  background-color: #38bdf8;
+  border-radius: 0 50% 50% 50%;
+  transform: rotate(45deg);
+  opacity: 0;
+  z-index: 2;
+  animation: dropFall 1.3s cubic-bezier(0.55, 0.085, 0.68, 0.53) infinite;
+}
+
+.water-basin {
+  position: relative;
+  width: 64px;
+  height: 22px;
+  background: #1e293b;
+  border: 2px solid #64748b;
+  border-radius: 6px 6px 14px 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.basin-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 55%;
+  background-color: #0284c7;
+  animation: waterSurge 1.3s ease-in-out infinite;
+}
+
+.water-ripple {
+  position: relative;
+  z-index: 2;
+  width: 8px;
+  height: 3px;
+  border: 1.5px solid #e0f2fe;
+  border-radius: 50%;
+  opacity: 0;
+  animation: rippleSplash 1.3s ease-out infinite;
+}
+
+.plumbing-title {
+  margin-top: 16px;
+  font-family: 'Montserrat', 'Segoe UI', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 2px;
+  color: #f8fafc;
+  text-transform: uppercase;
+}
+
+.plumbing-title span {
+  color: #38bdf8;
+}
+
+.pressure-status {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Montserrat', 'Segoe UI', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.percent-text {
+  color: #fb923c;
+  font-variant-numeric: tabular-nums;
+}
+
+#quick-plumbing-loader.hide-loader {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@keyframes turnHandle {
+  0%, 100% { transform: scaleX(1); }
+  25% { transform: scaleX(0.75); }
+  50% { transform: scaleX(1); }
+}
+
+@keyframes dropFall {
+  0%, 18% {
+    top: 36px;
+    opacity: 0;
+    transform: rotate(45deg) scale(0.4);
+  }
+  32% {
+    top: 40px;
+    opacity: 1;
+    transform: rotate(45deg) scale(1);
+  }
+  74% {
+    top: 80px;
+    opacity: 1;
+    transform: rotate(45deg) scale(0.95);
+  }
+  80%, 100% {
+    top: 84px;
+    opacity: 0;
+    transform: rotate(45deg) scale(0.3);
+  }
+}
+
+@keyframes rippleSplash {
+  0%, 70% {
+    width: 6px;
+    height: 2px;
+    opacity: 0;
+  }
+  76% {
+    opacity: 0.9;
+  }
+  100% {
+    width: 48px;
+    height: 10px;
+    opacity: 0;
+  }
+}
+
+@keyframes waterSurge {
+  0%, 72% { height: 50%; }
+  82% { height: 64%; }
+  100% { height: 50%; }
+}

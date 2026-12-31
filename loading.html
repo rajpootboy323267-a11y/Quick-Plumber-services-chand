@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Plumbing - Light & Clean Preloader</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    /* Clean Solid Dark Backdrop (No Heavy Glow) */
+    #quick-plumbing-loader {
+      position: fixed;
+      inset: 0;
+      background-color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 99999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    /* Compact & Minimal Scene */
+    .plumbing-scene {
+      position: relative;
+      width: 90px;
+      height: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Sleek Smaller Faucet SVG */
+    .faucet-svg {
+      width: 62px;
+      height: 52px;
+      z-index: 3;
+    }
+
+    .tap-handle {
+      transform-origin: 42px 15px;
+      animation: turnHandle 1.3s ease-in-out infinite;
+    }
+
+    /* Small Clean Water Drop */
+    .falling-drop {
+      position: absolute;
+      top: 38px;
+      left: 46px;
+      width: 8px;
+      height: 8px;
+      background-color: #38bdf8;
+      border-radius: 0 50% 50% 50%;
+      transform: rotate(45deg);
+      opacity: 0;
+      z-index: 2;
+      animation: dropFall 1.3s cubic-bezier(0.55, 0.085, 0.68, 0.53) infinite;
+    }
+
+    /* Compact Minimal Water Basin */
+    .water-basin {
+      position: relative;
+      width: 64px;
+      height: 22px;
+      background: #1e293b;
+      border: 2px solid #64748b;
+      border-radius: 6px 6px 14px 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .basin-fill {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 55%;
+      background-color: #0284c7;
+      animation: waterSurge 1.3s ease-in-out infinite;
+    }
+
+    .water-ripple {
+      position: relative;
+      z-index: 2;
+      width: 8px;
+      height: 3px;
+      border: 1.5px solid #e0f2fe;
+      border-radius: 50%;
+      opacity: 0;
+      animation: rippleSplash 1.3s ease-out infinite;
+    }
+
+    /* Sleek & Light Typography */
+    .plumbing-title {
+      margin-top: 16px;
+      font-family: 'Montserrat', 'Segoe UI', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 2px;
+      color: #f8fafc;
+      text-transform: uppercase;
+    }
+
+    .plumbing-title span {
+      color: #38bdf8;
+    }
+
+    /* Minimal Loading Text & Percentage */
+    .pressure-status {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Montserrat', 'Segoe UI', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #94a3b8;
+      text-transform: uppercase;
+    }
+
+    .percent-text {
+      color: #fb923c;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hide on Page Load */
+    #quick-plumbing-loader.hide-loader {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* Keyframes */
+    @keyframes turnHandle {
+      0%, 100% { transform: scaleX(1); }
+      25% { transform: scaleX(0.75); }
+      50% { transform: scaleX(1); }
+    }
+
+    @keyframes dropFall {
+      0%, 18% {
+        top: 36px;
+        opacity: 0;
+        transform: rotate(45deg) scale(0.4);
+      }
+      32% {
+        top: 40px;
+        opacity: 1;
+        transform: rotate(45deg) scale(1);
+      }
+      74% {
+        top: 80px;
+        opacity: 1;
+        transform: rotate(45deg) scale(0.95);
+      }
+      80%, 100% {
+        top: 84px;
+        opacity: 0;
+        transform: rotate(45deg) scale(0.3);
+      }
+    }
+
+    @keyframes rippleSplash {
+      0%, 70% {
+        width: 6px;
+        height: 2px;
+        opacity: 0;
+      }
+      76% {
+        opacity: 0.9;
+      }
+      100% {
+        width: 48px;
+        height: 10px;
+        opacity: 0;
+      }
+    }
+
+    @keyframes waterSurge {
+      0%, 72% { height: 50%; }
+      82% { height: 64%; }
+      100% { height: 50%; }
+    }
+  </style>
+  <meta name="keywords" content="plumber Dubai, emergency plumber Dubai, water tank cleaning Dubai, leak detection Dubai, pipe repair Dubai, drain cleaning Dubai, plumbing services UAE, Sharjah plumber, Ajman plumber">
+  <meta property="og:locale" content="en_AE">
+  <meta property="og:image" content="assets/images/Logo.png">
+  <meta name="twitter:title" content="Quick Plumbing - Light & Clean Preloader">
+  <meta name="twitter:image" content="assets/images/Logo.png">
+  <meta name="application-name" content="Quick Plumber Services">
+  <meta name="apple-mobile-web-app-title" content="Quick Plumber">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="msapplication-TileColor" content="#0b5ed7">
+  <meta name="format-detection" content="telephone=yes">
+  <meta name="language" content="English">
+  <meta name="revisit-after" content="7 days">
+  <meta name="distribution" content="global">
+  <meta name="rating" content="general">
+  <link rel="icon" type="image/png" href="assets/images/Logo.png">
+  <link rel="apple-touch-icon" href="assets/images/Logo.png">
+</head>
+<body>
+
+  <!-- Light & Compact Quick Plumbing Preloader -->
+  <div id="quick-plumbing-loader">
+    <div class="plumbing-scene">
+      <!-- Clean Minimal Faucet SVG -->
+      <svg class="faucet-svg" viewBox="0 0 100 85" fill="none" xmlns="http://w3.org">
+        <!-- Wall Base -->
+        <rect x="6" y="34" width="10" height="30" rx="2.5" fill="#64748b"/>
+        <!-- Main Chrome Pipe -->
+        <path d="M16 42H58C70 42 76 48 76 60V65H61V60C61 57 59 56 56 56H16V42Z" fill="#cbd5e1"/>
+        <!-- Nozzle Tip -->
+        <rect x="58" y="64" width="20" height="5" rx="1.5" fill="#94a3b8"/>
+        <!-- Valve Stem & Nut -->
+        <rect x="40" y="22" width="8" height="20" fill="#94a3b8"/>
+        <rect x="37" y="34" width="14" height="5" rx="1.5" fill="#f97316"/>
+        <!-- Top T-Handle -->
+        <g class="tap-handle">
+          <rect x="25" y="14" width="38" height="6" rx="3" fill="#f97316"/>
+          <circle cx="44" cy="17" r="4.5" fill="#ea580c"/>
+        </g>
+      </svg>
+
+      <!-- Water Drop -->
+      <div class="falling-drop"></div>
+
+      <!-- Compact Water Basin -->
+      <div class="water-basin">
+        <div class="basin-fill"></div>
+        <div class="water-ripple"></div>
+      </div>
+    </div>
+
+    <div class="plumbing-title">QUICK <span>PLUMBING</span></div>
+    <div class="pressure-status">
+      <span>Loading</span>
+      <span class="percent-text" id="load-percent">0%</span>
+    </div>
+  </div>
+  <script>
+    let progress = 0;
+    const percentEl = document.getElementById("load-percent");
+    const loader = document.getElementById("quick-plumbing-loader");
+
+    const interval = setInterval(() => {
+      progress += Math.floor(Math.random() * 14) + 6;
+      if (progress >= 100) {
+        progress = 100;
+        percentEl.textContent = "100%";
+        clearInterval(interval);
+        setTimeout(() => {
+          loader.classList.add("hide-loader");
+        }, 400);
+      } else {
+        percentEl.textContent = progress + "%";
+      }
+    }, 110);
+  </script>
+
+</body>
+</html>
